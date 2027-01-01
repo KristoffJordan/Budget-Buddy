@@ -1,0 +1,232 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Service Family money board</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23006ac3%22/%3E%3Cpath%20d%3D%22M50%2018V85M36%2086H64M26%2024H74M10%2068L26%2024L42%2068M58%2068L74%2024L90%2068%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2219%22%20r%3D%225%22%20fill%3D%22%23ffc72c%22/%3E%3Cpath%20d%3D%22M7%2068H45Q41%2079%2026%2079T7%2068ZM55%2068H93Q89%2079%2074%2079T55%2068Z%22%20fill%3D%22%23fff3c4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2249%22%20width%3D%2230%22%20height%3D%2219%22%20rx%3D%222%22%20fill%3D%22%23cfe6fa%22%20stroke%3D%22%23003168%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2258.5%22%20r%3D%227%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2226%22%20y%3D%2263%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212.5%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%23006ac3%22%3E%24%3C/text%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2253%22%20r%3D%2215%22%20fill%3D%22%23ffc72c%22%20stroke%3D%22%23fff3c4%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2250%22%20r%3D%222.3%22%20fill%3D%22%23003168%22/%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%2250%22%20r%3D%222.3%22%20fill%3D%22%23003168%22/%3E%3Cpath%20d%3D%22M67%2057Q74%2065%2081%2057%22%20fill%3D%22none%22%20stroke%3D%22%23003168%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A shared household budget tracker for recurring bills, debts and savings goals. Family members add and edit entries, mark bills paid, record debt payments and add to savings. A calm green layout with calendar-style due dates.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Playfair+Display:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#ffffff;--card:#fff;--ink:#003168;--mute:#4d6480;--line:#d5dde8;--go:#006ac3;--on:#fff;--soon:#8a6100;--late:#b3402e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1526;--card:#13233d;--ink:#e8f1fb;--mute:#9fb3cd;--line:#2a4266;--go:#6fb8f5;--on:#0b1526;--soon:#e8b94a;--late:#ff9583;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1526;--card:#13233d;--ink:#e8f1fb;--mute:#9fb3cd;--line:#2a4266;--go:#6fb8f5;--on:#0b1526;--soon:#e8b94a;--late:#ff9583;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:20px 16px 48px}
+h1,h2,.big,.day b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{margin:0 0 12px;font-size:1.9rem;line-height:1.1}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-block:2px solid var(--ink);padding:12px 0}
+.big{font-size:1.5rem;font-weight:700;display:block}
+small{color:var(--mute);font-size:.85rem}
+nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px}
+button{cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--soon);outline-offset:2px}
+.on,.go{background:var(--go);border-color:var(--go);color:var(--on);font-weight:600}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.day{width:52px;text-align:center;border:1px solid var(--line);border-top:6px solid var(--go);border-radius:6px;background:var(--card);padding:2px;font-size:.8rem}
+.day b{display:block;font-size:1.3rem}
+.late .day{border-top-color:var(--late)}.late small.when{color:var(--late);font-weight:700}
+.soon .day{border-top-color:var(--soon)}.soon small.when{color:var(--soon);font-weight:700}
+.info{flex:1;min-width:150px;overflow-wrap:anywhere}
+.info strong{display:block}
+progress{width:100%;accent-color:var(--go)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(420px,92vw)}
+label{display:block;margin-bottom:10px;font-size:.9rem}
+label input,label select{width:100%;display:block;background:var(--bg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:8px;align-items:center;margin:8px 0;font-size:.9rem;overflow-wrap:anywhere}
+.bar i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--go)}.bar.out i{background:var(--soon)}.bar.neg i{background:var(--late)}
+@media(min-width:700px){main{max-width:900px;display:grid;grid-template-columns:170px minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:24px;align-content:start}main>*{grid-column:1/-1}
+#tabs{grid-column:1;grid-row:4/span 2;flex-direction:column;flex-wrap:nowrap;align-self:start;position:sticky;top:16px}#tabs button{text-align:left}
+#add{grid-column:2;grid-row:4;justify-self:start;margin-top:16px}#list{grid-column:2;grid-row:5}}
+@media(max-width:699px){main{padding-bottom:110px}#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;gap:2px;flex-wrap:nowrap;background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+#tabs button{flex:1;min-width:0;border:0;padding:10px 0;font-size:.72rem}}
+.brand{background:var(--head);border-bottom:4px solid #ffc72c;border-radius:12px 12px 0 0;padding:14px 14px 1px;margin-bottom:12px}
+:root{--head:#e5f1fb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--head:#13233d}}
+:root[data-theme=dark]{--head:#13233d}
+body::after{content:"The Service Family";position:fixed;left:50%;top:78%;transform:translate(-50%,-50%) rotate(-20deg);z-index:-1;pointer-events:none;white-space:nowrap;font:400 min(13vw,8rem) 'Great Vibes','Brush Script MT',cursive;color:var(--go);opacity:.14}
+.zc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.zc.me{background:var(--head);margin-left:32px}
+.alert{background:var(--card);border-left:6px solid #ffc72c;padding:8px 12px;margin:0 0 12px;font-weight:600}
+@media(max-width:699px){#tabs button{font-size:.66rem}}
+#msg{color:var(--late)}
+</style>
+<main>
+<header class="brand"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="72" height="72" role="img" aria-label="Budget Buddy logo" style="flex:none"><rect width="100" height="100" rx="22" fill="#006ac3"/><path d="M50 18V85M36 86H64M26 24H74M10 68L26 24L42 68M58 68L74 24L90 68" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="19" r="5" fill="#ffc72c"/><path d="M7 68H45Q41 79 26 79T7 68ZM55 68H93Q89 79 74 79T55 68Z" fill="#fff3c4"/><rect x="11" y="49" width="30" height="19" rx="2" fill="#cfe6fa" stroke="#003168" stroke-width="1.5"/><circle cx="26" cy="58.5" r="7" fill="#fff"/><text x="26" y="63" font-family="Arial,sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#006ac3">$</text><circle cx="74" cy="53" r="15" fill="#ffc72c" stroke="#fff3c4" stroke-width="2"/><circle cx="69" cy="50" r="2.3" fill="#003168"/><circle cx="79" cy="50" r="2.3" fill="#003168"/><path d="M67 57Q74 65 81 57" fill="none" stroke="#003168" stroke-width="2.6" stroke-linecap="round"/></svg><h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:2.3rem">Budget Buddy</h1></div>
+<p style="margin:-6px 0 14px;color:var(--mute);font-size:1.1rem">Plan it, pay it, save it. Easy.</p><div id="banner" role="status"></div></header>
+<div class="sum" id="sum"></div>
+<p id="msg" role="status">Connecting…</p>
+<nav id="tabs"></nav>
+<button class="go" id="add" disabled></button>
+<div id="list"></div>
+<p id="account" class="acts" hidden><label>Background photo <input type="file" id="photo" accept="image/*"></label><button id="out">Sign out</button></p>
+</main>
+<dialog id="login"><h2>Family sign-in</h2><label>Email<input id="em" type="email" autocomplete="username"></label><label>Password<input id="pw" type="password" autocomplete="current-password"></label><p id="lerr" role="alert"></p><button class="go" id="signin">Sign in</button></dialog>
+<dialog id="dlg"><h2 id="dh"></h2><div id="fields"></div><div class="acts"><button class="go" id="save">Save</button><button id="cancel">Cancel</button><button id="del">Delete</button></div></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(n||0);
+const TABS={up:'Upcoming',bill:'Bills',debt:'Debts',save:'Savings',income:'Income',flow:'Charts',zuri:'Reminders'};
+const FREQ={Weekly:52/12,'Every 2 weeks':26/12,Monthly:1,Quarterly:1/3,Yearly:1/12,'One time':0};
+const F={
+income:[['name','Income source'],['amount','Take-home amount','number'],['freq','Repeats',Object.keys(FREQ)],['who','Whose income (optional)']],
+bill:[['name','Bill name'],['amount','Amount','number'],['due','Next due date','date'],['freq','Repeats',Object.keys(FREQ)],['category','Category, such as Housing or Utilities (optional)'],['who','Who handles it (optional)'],['note','Notes (optional)']],
+debt:[['name','Debt name'],['amount','Balance owing','number'],['pay','Monthly payment','number'],['rate','Interest rate % (optional)','number'],['due','Next payment date (optional)','date'],['who','Who handles it (optional)']],
+save:[['name','Goal name'],['amount','Saved so far','number'],['goal','Target amount','number'],['due','Target date (optional)','date'],['who','Who it’s for (optional)']]};
+let items=[],tab='up',col=null;
+const date=s=>new Date(s+'T00:00');
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const days=s=>Math.round((date(s)-new Date().setHours(0,0,0,0))/864e5);
+function next(x){
+ const d=date(x.due),f=x.type==='debt'?'Monthly':x.freq;
+ if(f==='Weekly'||f==='Every 2 weeks'){d.setDate(d.getDate()+(f==='Weekly'?7:14));return iso(d)}
+ const m={Monthly:1,Quarterly:3,Yearly:12}[f];if(!m)return '';
+ const day=x.day||d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);
+ d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)}
+async function write(fn){
+ try{await fn();$('msg').textContent=''}
+ catch(e){$('msg').textContent='That change didn’t save. Check that you have edit access, then try again.'}}
+function open_(title,fields,values,onSave,onDel){
+ $('dh').textContent=title;$('fields').replaceChildren();
+ const inputs={};
+ for(const [k,lab,type] of fields){
+  const l=el('label',lab),i=el(Array.isArray(type)?'select':'input');
+  if(Array.isArray(type))type.forEach(o=>i.add(new Option(o)));else{i.type=type||'text';if(type==='number'){i.min=0;i.step='0.01'}}
+  i.value=values[k]??(Array.isArray(type)?'Monthly':'');
+  i.required=!/optional/.test(lab);inputs[k]=i;l.append(i);$('fields').append(l)}
+ $('save').onclick=()=>{
+  if(!Object.values(inputs).every(i=>i.reportValidity()))return;
+  const out={};for(const [k,,t] of fields)out[k]=t==='number'?Number(inputs[k].value):inputs[k].value.trim();
+  $('dlg').close();write(()=>onSave(out))};
+ const del=$('del');del.hidden=!onDel;del.textContent='Delete';
+ del.onclick=()=>{if(del.textContent==='Delete'){del.textContent='Tap again to delete';return}$('dlg').close();write(onDel)};
+ $('dlg').showModal()}
+function edit(x,type){
+ open_((x?'Edit ':'Add ')+{bill:'bill',debt:'debt',save:'savings goal',income:'income'}[type],F[type],x||{},v=>{
+  v.type=type;if(v.due&&(!x||v.due!==x.due))v.day=date(v.due).getDate();
+  return x?col.doc(x.id).update(v):col.add(v)},x&&(()=>col.doc(x.id).delete()))}
+function act(x){
+ const log=(amount)=>col.add({type:'paid',name:x.name,amount,category:x.type==='debt'?'Debt payments':x.category||'Other bills',date:iso(new Date())});
+ if(x.type==='bill'){write(async()=>{await col.doc(x.id).update({due:next(x),paidOn:iso(new Date())});await log(x.amount)});return}
+ const debt=x.type==='debt';
+ open_(debt?'Record a payment':'Add to savings',[['sum','Amount','number']],{sum:debt?Math.min(x.pay,x.amount):''},v=>{
+  const u={amount:Math.round(Math.max(0,x.amount+(debt?-v.sum:v.sum))*100)/100};
+  if(debt&&x.due)u.due=next(x);
+  return col.doc(x.id).update(u).then(()=>debt&&log(v.sum))})}
+function bars(title,data,empty){
+ const box=el('section');box.append(el('h2',title));
+ const max=Math.max(1,...data.map(d=>Math.abs(d[1])));
+ for(const [label,v,cls] of data){const r=el('div',null,'bar '+(cls||'')),t=el('div'),i=el('i');i.style.width=Math.abs(v)/max*100+'%';t.append(i);r.append(el('span',label),t,el('span',money(v)));box.append(r)}
+ if(!data.some(d=>d[1]))box.replaceChildren(el('h2',title),el('p',empty));
+ return box}
+function charts(){
+ const of=t=>items.filter(x=>x.type===t),sum=a=>a.reduce((s,x)=>s+x.amount,0);
+ const monthly=t=>of(t).reduce((s,x)=>s+x.amount*(FREQ[x.freq]||0),0);
+ const inc=monthly('income'),bill=monthly('bill'),debt=of('debt').reduce((s,x)=>s+Math.min(x.pay,x.amount),0),left=inc-bill-debt;
+ const group=a=>{const g={};for(const x of a){const k=x.category||'Other bills';g[k]=(g[k]||0)+x.amount*(x.factor??1)}return Object.entries(g).sort((a,b)=>b[1]-a[1])};
+ const paid=of('paid').sort((a,b)=>b.date.localeCompare(a.date));
+ const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return [d.toLocaleString('en-CA',{month:'short',year:'numeric'}),sum(paid.filter(p=>p.date.startsWith(iso(d).slice(0,7))))]});
+ const out=[
+  bars('Monthly money flow',[['Money in',inc],['Bills',bill,'out'],['Debt payments',debt,'out'],[left<0?'Short':'Left over',left,left<0?'neg':'']],'Add income and bills to see where the money goes.'),
+  bars('Where bill money goes each month',group(of('bill').map(x=>({...x,factor:FREQ[x.freq]||0}))),'Add a repeating bill to see this.'),
+  bars('Paid in the last 6 months',months,'Mark a bill paid or record a debt payment to start this history.'),
+  bars('Savings progress',of('save').map(x=>[x.name,x.amount]),'Add money to a savings goal to see this.')];
+ if(paid.length){out.push(el('h2','Recent payments'));for(const p of paid.slice(0,8)){const r=el('div',null,'row'),b=el('button','Remove from history');b.onclick=()=>{if(b.textContent==='Remove from history'){b.textContent='Tap again to remove';return}write(()=>col.doc(p.id).delete())};r.append(el('span',p.date+', '+p.name+', '+money(p.amount),'info'),b);out.push(r)}}
+ return out}
+function row(x){
+ const r=el('div',null,'row'),info=el('div',null,'info');
+ const live=x.due&&!(x.type==='debt'&&!x.amount);
+ if(live&&x.type!=='save'){
+  const n=days(x.due),d=el('div',date(x.due).toLocaleString('en-CA',{month:'short'}),'day');
+  d.append(el('b',date(x.due).getDate()));r.append(d);
+  r.classList.add(n<0?'late':n<=7?'soon':'ok')}
+ info.append(el('strong',x.name));
+ let line=x.type==='income'?money(x.amount)+', '+x.freq.toLowerCase():x.type==='bill'?money(x.amount)+', '+x.freq.toLowerCase():x.type==='debt'?money(x.amount)+' owing, '+money(x.pay)+' a month'+(x.rate?' at '+x.rate+'%':''):money(x.amount)+' of '+money(x.goal)+(x.due?' by '+x.due:'');
+ if(x.who)line+=' ('+x.who+')';
+ info.append(el('small',line));
+ if(live&&x.type!=='save'){const n=days(x.due);info.append(el('br'),el('small',n<0?-n+' days overdue':n===0?'Due today':'Due in '+n+' days','when'))}
+ else if(x.type==='bill')info.append(el('br'),el('small','Paid'));
+ if(x.note)info.append(el('br'),el('small',x.note));
+ if(x.type==='save'){const p=el('progress');p.max=x.goal||1;p.value=x.amount;info.append(p)}
+ r.append(info);
+ const b=el('button',{bill:'Mark paid',debt:'Record payment',save:'Add money'}[x.type]);
+ b.onclick=()=>{if(x.type==='bill')b.disabled=true;act(x)};if(x.type!=='income'&&(x.type!=='bill'||x.due))r.append(b);
+ const e=el('button','Edit');e.onclick=()=>edit(x,x.type);r.append(e);return r}
+function render(){
+ const of=t=>items.filter(x=>x.type===t),tot=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+ const up=items.filter(x=>x.type!=='save'&&x.due&&(x.type==='bill'||x.amount>0)&&days(x.due)<=30).sort((a,b)=>a.due.localeCompare(b.due));
+ $('sum').replaceChildren(...[
+  ['Due in the next 30 days',tot(up,x=>x.type==='bill'?x.amount:Math.min(x.pay,x.amount))],
+  ['Bills in a typical month',tot(of('bill'),x=>x.amount*(FREQ[x.freq]||0))],
+  ['Total debt',tot(of('debt'),x=>x.amount)],['Total saved',tot(of('save'),x=>x.amount)]
+ ].map(([l,v])=>{const d=el('div');d.append(el('small',l),el('span',money(v),'big'));return d}));
+ $('tabs').replaceChildren(...Object.entries(TABS).map(([k,l])=>{const b=el('button',l,k===tab?'on':'');b.onclick=()=>{tab=k;render()};return b}));
+ $('add').textContent={up:'Add a bill',bill:'Add a bill',debt:'Add a debt',save:'Add a savings goal',income:'Add income'}[tab]||'';
+ banner();
+ $('add').hidden=tab==='flow'||tab==='zuri';
+ if(tab==='zuri'){if(zp.parentNode!==$('list'))$('list').replaceChildren(zp);reminders();return}
+ if(tab==='flow'){$('list').replaceChildren(...charts());return}
+ const shown=tab==='up'?up:of(tab).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+ $('list').replaceChildren(...shown.map(row));
+ if(!shown.length&&col)$('list').append(el('p',tab==='up'?'Nothing due in the next 30 days. Add a bill to get started.':'Nothing here yet. Use the button above to add one.'))}
+const zp=el('div'),chat=el('div'),box=el('input'),ask=el('button','Ask Zuri','go'),rl=el('div'),newR=el('button','Add a reminder');
+box.placeholder='How can we reach our goals faster?';box.setAttribute('aria-label','Message Zuri');box.style.cssText='width:100%;margin-bottom:8px';
+chat.setAttribute('aria-live','polite');
+zp.append(el('h2','Reminders'),newR,rl);
+const RF=[['name','Reminder'],['due','Date','date'],['time','Time','time'],['repeat','Repeats',['Once','Weekly','Monthly','Yearly']]];
+const addReminder=v=>col.add({...v,type:'reminder'});
+newR.onclick=()=>{if(col)open_('Add a reminder',RF,{repeat:'Once',time:'09:00'},addReminder)};
+function banner(){
+ const today=iso(new Date());
+ $('banner').replaceChildren(...items.filter(x=>x.type==='reminder'&&x.due<=today).map(x=>el('div','Reminder: '+x.name+' ('+x.due+' at '+x.time+')','alert')))}
+let dl=null;
+async function toCalendar(x){
+ const t=s=>String(s).replace(/([\\;,])/g,'\\$1').replace(/\r?\n/g,' ');
+ const start=x.due.replace(/-/g,'')+'T'+x.time.replace(':','')+'00';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Budget Buddy//EN','BEGIN:VEVENT','UID:'+x.id+'@budgetbuddy','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+start,'DURATION:PT15M',x.repeat==='Once'?'':'RRULE:FREQ='+x.repeat.toUpperCase(),'SUMMARY:'+t(x.name),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(x.name),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ try{await dl.save({filename:'budget-reminder.ics',data:ics})}catch(e){if(e.code!=='declined')$('msg').textContent='Couldn’t save the calendar file here. Try opening the app in a browser.'}}
+function reminders(){
+ rl.replaceChildren(...items.filter(x=>x.type==='reminder').sort((a,b)=>(a.due+a.time).localeCompare(b.due+b.time)).map(x=>{
+  const r=el('div',null,'row'),info=el('div',null,'info');info.append(el('strong',x.name),el('small',x.due+' at '+x.time+', '+x.repeat.toLowerCase()));r.append(info);
+  if(dl){const c=el('button','Add to iPhone Calendar');c.onclick=()=>toCalendar(x);r.append(c)}
+  const e=el('button','Edit');e.onclick=()=>open_('Edit reminder',RF,x,v=>col.doc(x.id).update(v),()=>col.doc(x.id).delete());r.append(e);return r}))}
+dl={save:async({filename,data})=>{const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click()}};
+$('add').onclick=()=>edit(null,tab==='up'?'bill':tab);
+$('cancel').onclick=()=>$('dlg').close();
+render();
+
+const photoCss=el('style');document.head.append(photoCss);
+function start(){
+ if(!window.firebase||!window.FIREBASE_CONFIG||FIREBASE_CONFIG.apiKey.startsWith('PASTE')){$('msg').textContent='Setup needed: add your Firebase settings to config.js.';return}
+ firebase.initializeApp(FIREBASE_CONFIG);
+ const fs=firebase.firestore(),auth=firebase.auth(),home=fs.collection('families').doc('service'),c=home.collection('items');
+ // Writes aren't awaited: offline they finish later, when the device reconnects
+ const send=p=>{p.catch(()=>$('msg').textContent='A change was refused. Check that this email is on the family list.');return Promise.resolve()};
+ const wrap={add:v=>send(c.doc().set(v)),doc:id=>({update:v=>send(c.doc(id).update(v)),delete:()=>send(c.doc(id).delete())})};
+ let stops=[];
+ fs.enablePersistence({synchronizeTabs:true}).catch(()=>{}).then(()=>auth.onAuthStateChanged(user=>{
+  stops.forEach(s=>s());stops=[];
+  if(!user){col=null;items=[];photoCss.textContent='';$('add').disabled=true;render();$('msg').textContent='';$('login').showModal();return}
+  $('login').close();$('account').hidden=false;
+  const fail=()=>$('msg').textContent='Couldn’t load. Check that this email is on the family list.';
+  stops=[c.onSnapshot(s=>{col=wrap;items=s.docs.map(d=>({...d.data(),id:d.id}));$('add').disabled=false;$('msg').textContent=navigator.onLine?'':'Offline. Changes will sync later.';render()},fail),
+   home.collection('settings').doc('photo').onSnapshot(d=>{const u=d.data()?.url;photoCss.textContent=u&&u.startsWith('data:image/')?'body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:url('+u+') center bottom/contain no-repeat;opacity:.22}':''},fail)]}));
+ $('signin').onclick=()=>auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>$('lerr').textContent='Sign-in failed. Check your email, password and connection.');
+ $('out').onclick=()=>auth.signOut();
+ $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  const im=await createImageBitmap(f),k=Math.min(1,1200/Math.max(im.width,im.height)),cv=el('canvas');
+  cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  send(home.collection('settings').doc('photo').set({url:cv.toDataURL('image/jpeg',.75)}))}}
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
